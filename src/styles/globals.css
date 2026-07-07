@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 100% 52%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 210 100% 52%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* MapLibre overrides */
+.maplibregl-map {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.maplibregl-ctrl-group {
+  @apply bg-card border-border shadow-lg;
+}
+
+.maplibregl-ctrl-group button {
+  @apply bg-card hover:bg-secondary;
+}
+
+.maplibregl-ctrl-attrib {
+  @apply bg-card/80 text-muted-foreground text-xs;
+}
+
+.maplibregl-popup-content {
+  @apply bg-card text-foreground border border-border rounded-lg shadow-xl p-3;
+}
+
+.maplibregl-popup-close-button {
+  @apply text-muted-foreground hover:text-foreground;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-secondary rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground;
+}
+
+/* Mapbox GL Draw styles */
+.mapbox-gl-draw_ctrl-draw-btn {
+  @apply bg-card hover:bg-secondary border-none;
+}
+
+.mapbox-gl-draw_ctrl-draw-btn.active {
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Panel animations */
+.panel-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Feature hover highlight */
+.feature-highlight {
+  pointer-events: none;
+}
+
+/* Command palette */
+.command-palette-backdrop {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50;
+}
+
+.command-palette {
+  @apply fixed top-1/4 left-1/2 -translate-x-1/2 w-full max-w-lg bg-card border border-border rounded-xl shadow-2xl z-50;
+}
+
+/* Drawing toolbar */
+.drawing-toolbar {
+  @apply flex items-center gap-1 p-1 bg-card/95 backdrop-blur border border-border rounded-lg shadow-lg;
+}
+
+.drawing-toolbar button {
+  @apply p-2 rounded hover:bg-secondary transition-colors;
+}
+
+.drawing-toolbar button.active {
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Layer list item */
+.layer-item {
+  @apply flex items-center gap-2 p-2 rounded hover:bg-secondary/50 cursor-pointer transition-colors;
+}
+
+.layer-item.selected {
+  @apply bg-secondary;
+}
+
+/* Color picker */
+.color-swatch {
+  @apply w-6 h-6 rounded border border-border cursor-pointer hover:ring-2 ring-ring transition-all;
+}
+
+/* Status bar */
+.status-bar {
+  @apply flex items-center gap-4 px-3 py-1.5 bg-card/95 backdrop-blur border-t border-border text-xs text-muted-foreground;
+}
